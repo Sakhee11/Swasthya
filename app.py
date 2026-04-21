@@ -6,8 +6,7 @@ import os
 
 load_dotenv()
 
-api_key = os.getenv("OPENAI_API_KEY")
-print(api_key)
+
 
 from flask import Flask, render_template, request, redirect, session
 import os
@@ -133,7 +132,6 @@ def bmi():
     return render_template("bmi.html", result=result)
 
 from diet_model import get_diet_plan
-
 
 
     
