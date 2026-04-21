@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Swasthya AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2> Swasthya AI</h2>
+    <div>
+    <a href="/">Home</a>
+    <a href="/summary">Dashboard</a>
+
+    {% if session.get('user') %}
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+        <a href="/signup">Signup</a>
+    {% endif %}
+</div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>{{ t.title }}</h1>
+
+        <p>{{ t.subtitle }}</p>
+            <a href="/summary">{{ t.open_dashboard }}</a>
+    </div>
+
+    <div class="hero-img">
+    ❤️
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+
+    <h2 align="center">{{ t.services }}</h2>
+
+    <div class="card-grid">
+
+    <a href="/bmi" class="feature-card">
+        ⚖
+        <h3>{{t.bmi or "BMI Analyzer"}}</h3>
+        <p>{{t.bmi_desc or "Check body health instantly"}}</p>
+    </a>
+
+    <a href="/report" class="feature-card">
+        📄
+        <h3>{{t.report or "Report Analyzer" }}</h3>
+        <p>{{t.report_desc or "Upload and analyze medical reports" }}</p>
+    </a>
+
+    <a href="/pregnancy" class="feature-card">
+        🤰
+        <h3>{{t.pregnancy or "Pregnancy Care"}}</h3>
+        <p>{{t.pregnancy_desc or "Comprehensive care for expectant mothers" }}</p>
+    </a>
+
+    <a href="/thyroid" class="feature-card">
+        🦋
+        <h3>{{t.thyroid or "Thyroid Predictor"}}</h3>
+        <p>{{ t.thyroid_desc or "Early risk detection" }}</p>
+    </a>
+
+    <a href="/symptoms" class="feature-card">
+        🧠
+        <h3>{{ t.symptoms or "Symptom Checker" }}</h3>
+        <p>{{ t.symptoms_desc or "AI-based health suggestion" }}</p>
+    </a>
+
+    <a href="/diet" class="feature-card">
+        🥗
+        <h3>{{ t.diet or "Diet Plan" }}</h3>
+        <p>{{ t.diet_desc or "Personalized meal suggestions" }}</p>
+    </a>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- TRUST SECTION -->
+<section class="trust">
+    <h2>Why Swasthya AI</h2>
+
+    <div class="trust-box">
+        ✔ Preventive Healthcare  
+        ✔ Women Wellness Focus  
+        ✔ AI Driven Insights  
+        ✔ Easy Health Understanding
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    ⚠ Not a medical diagnosis. Consult a doctor for confirmation.
+</footer>
+
+</body>
+</html>

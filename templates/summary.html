@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💙 Swasthya AI Summary</h1>
+
+    <!-- Overall Status -->
+    <div class="summary-box">
+        <h2>Your Health Status</h2>
+        <p class="status {{ status_class }}">{{ status }}</p>
+    </div>
+
+    <!-- Health Values -->
+    <div class="grid">
+
+        <div class="box">
+            <h3>BMI</h3>
+            <p>{{ bmi or "--" }}</p>
+        </div>
+
+        <div class="box">
+            <h3>Iron</h3>
+            <p>{{ iron or "--" }}</p>
+        </div>
+
+        <div class="box">
+            <h3>Vitamin D</h3>
+            <p>{{ vitd or "--" }}</p>
+        </div>
+
+        <div class="box">
+            <h3>Hemoglobin</h3>
+            <p>{{ hb or "--" }}</p>
+        </div>
+
+    </div>
+
+    <!-- Suggestion -->
+    <div class="suggestion">
+        <h3>💡 Suggestion</h3>
+        <p>{{ suggestion }}</p>
+    </div>
+
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

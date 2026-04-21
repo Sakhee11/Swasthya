@@ -1,0 +1,5 @@
+BMI_Min,BMI_Max,Category,Goal
+0,18.4,Underweight,Weight Gain
+18.5,24.9,Normal,Maintain
+25,29.9,Overweight,Weight Loss
+30,100,Obese,Strict Weight Loss

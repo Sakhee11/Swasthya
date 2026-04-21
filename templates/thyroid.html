@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thyroid Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div>
+        <a href="/">Home</a>
+        <a href="/summary">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>🦋 Thyroid Risk Checker</h1>
+
+    <form method="POST">
+        <label><input type="checkbox" name="symptoms" value="fatigue"> Fatigue</label><br>
+        <label><input type="checkbox" name="symptoms" value="hairfall"> Hair Fall</label><br>
+        <label><input type="checkbox" name="symptoms" value="weight"> Weight Change</label><br>
+        <label><input type="checkbox" name="symptoms" value="mood"> Mood Swings</label><br>
+
+        <button type="submit">Check Risk</button>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

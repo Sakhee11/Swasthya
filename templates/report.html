@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Report Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div>
+        <a href="/">Home</a>
+        <a href="/summary">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>🩺 Health Report Analyzer</h1>
+    <p>Enter your medical values to get analysis</p>
+
+    <!-- FORM -->
+    <form method="POST">
+
+        <input type="number" name="iron" placeholder="Iron Level (mcg/dL)" required>
+
+        <input type="number" name="vitd" placeholder="Vitamin D Level (ng/mL)" required>
+
+        <input type="number" step="0.1" name="hb" placeholder="Hemoglobin (g/dL)" required>
+
+        <button type="submit">Analyze Report</button>
+
+    </form>
+
+    <!-- RESULT -->
+    {% if messages %}
+        <h3>📊 Analysis Result:</h3>
+
+        <ul>
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- BACK -->
+    <br>
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

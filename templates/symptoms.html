@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <div>
+        <a href="/">Home</a>
+        <a href="/summary">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>🧠 Symptom Checker</h1>
+
+    <form method="POST">
+
+        <label><input type="checkbox" name="symptoms" value="fatigue"> Fatigue</label><br>
+        <label><input type="checkbox" name="symptoms" value="hairfall"> Hair Fall</label><br>
+        <label><input type="checkbox" name="symptoms" value="weight_gain"> Weight Gain</label><br>
+        <label><input type="checkbox" name="symptoms" value="pale"> Pale Skin</label><br>
+        <label><input type="checkbox" name="symptoms" value="fever"> Fever</label><br>
+        <label><input type="checkbox" name="symptoms" value="weakness"> Weakness</label><br>
+
+        <button type="submit">Check Symptoms</button>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+
+        <h3>Suggestions:</h3>
+        <ul>
+            {% for a in advice %}
+                <li>{{ a }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

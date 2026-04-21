@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pregnancy Care</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+ <nav class="navbar">
+    <div>
+        <a href="/">Home</a>
+        <a href="/summary">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <h1>🤰 Pregnancy Care</h1>
+    <p>Select your trimester to get personalized health tips</p>
+
+    <!-- FORM -->
+    <form method="POST">
+
+        <select name="stage" required>
+            <option value="">-- Select Trimester --</option>
+            <option value="1">First Trimester</option>
+            <option value="2">Second Trimester</option>
+            <option value="3">Third Trimester</option>
+        </select>
+
+        <br>
+        <button type="submit">Get Tips</button>
+
+    </form>
+
+    <!-- RESULT -->
+    {% if tips %}
+        <h3>🩺 Recommended Tips:</h3>
+
+        <ul>
+            {% for tip in tips %}
+                <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- BACK -->
+    <br>
+    <a href="/">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

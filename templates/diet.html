@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diet Plan</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div>
+        <a href="/">Home</a>
+        <a href="/summary">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<h1>🍽️ Diet Recommendation System</h1>
+
+<form action="/diet" method="POST">
+    <input type="number" name="bmi" placeholder="Enter BMI" step="0.1">
+    <button type="submit">Get Diet Plan</button>
+</form>
+   
+{% if bmi %}
+<h2>Category: {{ bmi }}</h2>
+{% endif %}
+
+{% if plan %}
+
+<div class="card">
+<h3>🥣 Breakfast</h3>
+<p>{{ plan.Breakfast }}</p>
+</div>
+
+<div class="card">
+<h3>🍎 Snack</h3>
+<p>{{ plan.Mid_Snack }}</p>
+</div>
+
+<div class="card">
+<h3>🍛 Lunch</h3>
+<p>{{ plan.Lunch }}</p>
+</div>
+
+<div class="card">
+<h3>☕ Evening</h3>
+<p>{{ plan.Evening }}</p>
+</div>
+
+<div class="card">
+<h3>🌙 Dinner</h3>
+<p>{{ plan.Dinner }}</p>
+</div>
+
+<div class="card">
+<h3>💧 Water Intake</h3>
+<p>{{ plan.Water }}</p>
+</div>
+
+<div class="card">
+<h3>📌 Notes</h3>
+<p>{{ plan.Notes }}</p>
+</div>
+
+{% endif %}
+
+</body>
+</html>

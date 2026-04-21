@@ -1,0 +1,309 @@
+/* ---------------- GLOBAL ---------------- */
+* {
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #f5f0e6, #e6d3b3);
+    color: #3e2c23;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(255, 248, 240, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.navbar h2 {
+    color: #8b5e3c;
+}
+
+.navbar a {
+    color: #5c4033;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #a9745b;
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px;
+    background: linear-gradient(135deg, #a9745b, #d2b48c);
+    color: white;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+}
+
+/* ---------------- BUTTON ---------------- */
+.primary-btn {
+    padding: 12px 25px;
+    background: #fff8f0;
+    color: #8b5e3c;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+    background: #f3e5d7;
+}
+
+/* ---------------- DARK MODE BUTTON ---------------- */
+.dark-toggle {
+    margin-left: 20px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background: #5c4033;
+    color: white;
+}
+
+/* ---------------- CARDS ---------------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.feature-card {
+    background: rgba(255, 248, 240, 0.9);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #3e2c23;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    font-size: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: linear-gradient(135deg, #a9745b, #d2b48c);
+    top: -100%;
+    left: -100%;
+    transition: 0.5s;
+    z-index: 0;
+}
+
+.feature-card:hover::before {
+    top: 0;
+    left: 0;
+}
+
+.feature-card:hover {
+    color: white;
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container {
+    width: 50%;
+    margin: 50px auto;
+    background: rgba(255,248,240,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+/* ---------------- INPUT ---------------- */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #d2b48c;
+    background: #fffaf5;
+}
+
+/* ---------------- BUTTON ---------------- */
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #8b5e3c, #c19a6b);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ---------------- RESULTS ---------------- */
+h2 {
+    color: #8b5e3c;
+}
+
+/* ---------------- TRUST ---------------- */
+.trust {
+    padding: 60px;
+    text-align: center;
+}
+
+.trust-box {
+    background: linear-gradient(135deg, #e6d3b3, #f5f0e6);
+    padding: 30px;
+    border-radius: 20px;
+    width: 60%;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ---------------- SPECIAL SECTIONS ---------------- */
+.bmi-result {
+    background: #e8d8c3;
+    padding: 15px;
+    border-radius: 10px;
+    color: #5c4033;
+}
+
+.report-upload {
+    border: 2px dashed #a9745b;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    background: #fdf6ec;
+}
+
+.pregnancy-tips {
+    background: #fff3e0;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.thyroid-box {
+    background: #f8e1d4;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.symptom-box {
+    background: #f5e9dc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.diet-item {
+    background: linear-gradient(135deg, #8b5e3c, #c19a6b);
+    color: white;
+    padding: 8px 15px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 20px;
+}
+
+/* ---------------- CHATBOT ---------------- */
+.chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 280px;
+    background: #fff8f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.chat-header {
+    font-weight: bold;
+    color: #8b5e3c;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #8b5e3c, #c19a6b);
+    color: white;
+}
+
+/* ---------------- DARK MODE ---------------- */
+body.dark {
+    background: #2b1d17;
+    color: #f5e9dc;
+}
+
+body.dark .navbar {
+    background: rgba(43, 29, 23, 0.9);
+}
+
+body.dark .navbar a {
+    color: #e6d3b3;
+}
+
+body.dark .hero {
+    background: linear-gradient(135deg, #3e2c23, #2b1d17);
+}
+
+body.dark .feature-card {
+    background: rgba(62, 44, 35, 0.9);
+    color: white;
+}
+
+body.dark .container {
+    background: #3e2c23;
+}
+
+body.dark input,
+body.dark select {
+    background: #2b1d17;
+    color: white;
+    border: 1px solid #a9745b;
+}
+
+body.dark button {
+    background: linear-gradient(135deg, #a9745b, #c19a6b);
+}
+
+body.dark .trust-box {
+    background: #3e2c23;
+}
+
+body.dark footer {
+    background: #1a120d;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+}
